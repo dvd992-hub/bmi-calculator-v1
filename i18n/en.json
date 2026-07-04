@@ -1,0 +1,118 @@
+{
+  "app_title": "BMI Calculator",
+  "app_subtitle": "Calculate your Body Mass Index and assess your associated health risk",
+
+  "toggle_unit": "Unit system",
+  "unit_metric": "Metric",
+  "unit_imperial": "Imperial",
+
+  "label_height": "Height",
+  "label_weight": "Weight",
+  "label_age": "Age",
+  "label_sex": "Biological sex",
+  "label_optional": "optional",
+
+  "unit_cm": "cm",
+  "unit_kg": "kg",
+  "unit_ft": "ft",
+  "unit_in": "in",
+  "unit_lbs": "lbs",
+  "unit_years": "yrs",
+
+  "sex_unspecified": "Not specified",
+  "sex_male": "Male",
+  "sex_female": "Female",
+
+  "placeholder": "Enter height and weight to calculate your BMI",
+
+  "stat_height": "Height",
+  "stat_weight": "Weight",
+  "stat_ideal_range": "Ideal weight",
+  "stat_difference": "Difference",
+  "stat_optimal": "Optimal",
+  "stat_to_gain": "to gain",
+  "stat_excess": "Excess",
+
+  "scale_label_left": "Undernutrition",
+  "scale_label_center": "Normal",
+  "scale_label_right_1": "Overweight",
+  "scale_label_right_2": "Obese III",
+
+  "notice_youth_title": "Note for minors",
+  "notice_youth_text": "For children and adolescents, BMI must be interpreted using age- and sex-specific growth charts. Please consult a paediatrician.",
+  "notice_elderly_title": "Note for older adults",
+  "notice_elderly_text": "In adults over 65, a BMI between 22 and 27 is often associated with better health outcomes. The standard WHO range may underestimate actual risk.",
+
+  "risk_section_title": "Associated risk",
+  "risk_cardiovascular": "Cardiovascular",
+  "risk_diabetes": "Type 2 diabetes",
+  "risk_hypertension": "Hypertension",
+  "risk_joint": "Joint",
+
+  "sex_note_female": "Women tend to have a higher body fat percentage at the same BMI",
+  "sex_note_male": "Men tend to accumulate visceral fat more rapidly",
+  "sex_note_label": "Biological sex note",
+
+  "btn_reset": "Reset",
+  "footer_disclaimer": "BMI is a screening tool, not a diagnostic measure. Risk values follow WHO guidelines.",
+
+  "categories": {
+    "severe_undernutrition": {
+      "name": "Severe undernutrition",
+      "desc": "A serious medical condition requiring immediate attention.",
+      "tip": "Seek urgent advice from a doctor or specialist nutritionist."
+    },
+    "moderate_undernutrition": {
+      "name": "Moderate undernutrition",
+      "desc": "Body weight is significantly below the recommended range.",
+      "tip": "Professional medical and nutritional support is strongly advised."
+    },
+    "underweight": {
+      "name": "Underweight",
+      "desc": "Your weight is slightly below the recommended range for your height.",
+      "tip": "A nutritionist can help you gain weight safely and gradually."
+    },
+    "normal": {
+      "name": "Normal weight",
+      "desc": "Your weight is within the optimal range for your height.",
+      "tip": "Keep it up with a balanced diet and regular physical activity."
+    },
+    "overweight_mild": {
+      "name": "Mildly overweight",
+      "desc": "Weight is slightly above the normal range, with low additional risk.",
+      "tip": "Small lifestyle adjustments are usually sufficient."
+    },
+    "overweight": {
+      "name": "Overweight",
+      "desc": "Your weight is beginning to increase cardiovascular and metabolic risk.",
+      "tip": "Even a 5–10% reduction in body weight brings significant health benefits."
+    },
+    "obese_1": {
+      "name": "Obesity class I",
+      "desc": "Increased risk for several chronic conditions.",
+      "tip": "Working with a doctor and nutritionist is the most effective path forward."
+    },
+    "obese_2": {
+      "name": "Obesity class II",
+      "desc": "High risk. Medical intervention is strongly recommended.",
+      "tip": "A multidisciplinary team can help you approach this safely."
+    },
+    "obese_3": {
+      "name": "Obesity class III",
+      "desc": "Very high health risk. Medical support is necessary.",
+      "tip": "Specialist medical support is essential to navigate this journey safely."
+    }
+  },
+
+  "risks": {
+    "very_low": "Very low",
+    "low": "Low",
+    "normal": "Normal",
+    "moderate": "Moderate",
+    "slightly_high": "Slightly high",
+    "increased": "Increased",
+    "high": "High",
+    "very_high": "Very high",
+    "severe": "Severe"
+  }
+}

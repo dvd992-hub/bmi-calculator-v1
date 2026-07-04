@@ -1,0 +1,118 @@
+{
+  "app_title": "BMI Calculator",
+  "app_subtitle": "Calcola il tuo Indice di Massa Corporea e analizza il rischio associato",
+
+  "toggle_unit": "Unità di misura",
+  "unit_metric": "Metrico",
+  "unit_imperial": "Imperiale",
+
+  "label_height": "Altezza",
+  "label_weight": "Peso",
+  "label_age": "Età",
+  "label_sex": "Sesso biologico",
+  "label_optional": "opzionale",
+
+  "unit_cm": "cm",
+  "unit_kg": "kg",
+  "unit_ft": "ft",
+  "unit_in": "in",
+  "unit_lbs": "lbs",
+  "unit_years": "anni",
+
+  "sex_unspecified": "Non specificato",
+  "sex_male": "Maschio",
+  "sex_female": "Femmina",
+
+  "placeholder": "Inserisci altezza e peso per calcolare il tuo BMI",
+
+  "stat_height": "Altezza",
+  "stat_weight": "Peso",
+  "stat_ideal_range": "Peso ideale",
+  "stat_difference": "Differenza",
+  "stat_optimal": "Ottimale",
+  "stat_to_gain": "da guadagnare",
+  "stat_excess": "Eccesso",
+
+  "scale_label_left": "Denutrizione",
+  "scale_label_center": "Normale",
+  "scale_label_right_1": "Sovrappeso",
+  "scale_label_right_2": "Obeso III",
+
+  "notice_youth_title": "Nota per i minori",
+  "notice_youth_text": "Per bambini e adolescenti il BMI va interpretato con curve di crescita specifiche per età e sesso. Consulta il pediatra di riferimento.",
+  "notice_elderly_title": "Nota per gli anziani",
+  "notice_elderly_text": "Negli anziani un BMI tra 22 e 27 è spesso associato a migliori outcome di salute. Il range standard OMS potrebbe sottostimare il rischio reale.",
+
+  "risk_section_title": "Rischio associato",
+  "risk_cardiovascular": "Cardiovascolare",
+  "risk_diabetes": "Diabete tipo 2",
+  "risk_hypertension": "Ipertensione",
+  "risk_joint": "Articolare",
+
+  "sex_note_female": "Le donne tendono ad avere più massa grassa a parità di BMI",
+  "sex_note_male": "Gli uomini tendono ad accumulare grasso viscerale più rapidamente",
+  "sex_note_label": "Nota sesso biologico",
+
+  "btn_reset": "Azzera",
+  "footer_disclaimer": "Il BMI è uno strumento di screening, non una misura diagnostica. I valori di rischio seguono le linee guida OMS.",
+
+  "categories": {
+    "severe_undernutrition": {
+      "name": "Denutrizione grave",
+      "desc": "Condizione medica seria che richiede attenzione immediata.",
+      "tip": "Consulta urgentemente un medico o nutrizionista specializzato."
+    },
+    "moderate_undernutrition": {
+      "name": "Denutrizione moderata",
+      "desc": "Peso significativamente inferiore alla norma.",
+      "tip": "È importante un supporto medico e nutrizionale specializzato."
+    },
+    "underweight": {
+      "name": "Sottopeso",
+      "desc": "Il peso è leggermente al di sotto dell'intervallo raccomandato.",
+      "tip": "Un nutrizionista può aiutarti ad aumentare il peso in modo sano e graduale."
+    },
+    "normal": {
+      "name": "Normopeso",
+      "desc": "Il tuo peso è nell'intervallo ottimale per la tua altezza.",
+      "tip": "Mantieni questo risultato con un'alimentazione varia e attività fisica regolare."
+    },
+    "overweight_mild": {
+      "name": "Sovrappeso lieve",
+      "desc": "Peso leggermente superiore alla norma, con rischio aggiuntivo basso.",
+      "tip": "Piccole correzioni allo stile di vita sono spesso sufficienti."
+    },
+    "overweight": {
+      "name": "Sovrappeso",
+      "desc": "Il peso inizia ad aumentare il rischio cardiovascolare e metabolico.",
+      "tip": "Anche una riduzione del 5–10% del peso porta benefici significativi."
+    },
+    "obese_1": {
+      "name": "Obesità classe I",
+      "desc": "Rischio aumentato per diverse patologie croniche.",
+      "tip": "Un percorso con medico e nutrizionista è la strada più efficace."
+    },
+    "obese_2": {
+      "name": "Obesità classe II",
+      "desc": "Rischio elevato. L'intervento medico è fortemente consigliato.",
+      "tip": "Collabora con un team multidisciplinare per un approccio sicuro."
+    },
+    "obese_3": {
+      "name": "Obesità classe III",
+      "desc": "Rischio molto elevato per la salute. È necessario un supporto medico.",
+      "tip": "Un supporto medico specializzato è essenziale per affrontare questo percorso."
+    }
+  },
+
+  "risks": {
+    "very_low": "Molto basso",
+    "low": "Basso",
+    "normal": "Normale",
+    "moderate": "Moderato",
+    "slightly_high": "Lievemente alto",
+    "increased": "Aumentato",
+    "high": "Alto",
+    "very_high": "Molto alto",
+    "severe": "Grave"
+  }
+}

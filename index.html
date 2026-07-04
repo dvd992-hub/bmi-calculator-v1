@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BMI Calculator with metric and imperial systems, risk analysis, and personalised tips." />
+
+  <title>BMI Calculator</title>
+
+  <!-- Favicons: SVG (modern browsers) + ICO (legacy fallback) -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48" />
+
+  <!-- Tabler Icons — outline variant via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!--
+    PAGE WRAPPER
+    Single centred column that holds the entire app layout.
+  -->
+  <div class="page-wrapper">
+
+    <!-- ── APP HEADER ────────────────────────────────────────── -->
+    <header class="app-header">
+
+      <!-- Language toggle (top-right corner on desktop) -->
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button
+          class="lang-btn"
+          id="btn-lang-en"
+          onclick="setLang('en')"
+          aria-pressed="false"
+          title="Switch to English"
+        >EN</button>
+        <button
+          class="lang-btn"
+          id="btn-lang-it"
+          onclick="setLang('it')"
+          aria-pressed="false"
+          title="Passa all'italiano"
+        >IT</button>
+      </div>
+
+      <h1 class="app-title">
+        <i class="ti ti-heart-rate-monitor" aria-hidden="true"></i>
+        <!-- Text content injected by i18n: app_title -->
+        <span data-i18n="app_title">BMI Calculator</span>
+      </h1>
+      <!-- Text content injected by i18n: app_subtitle -->
+      <p class="app-subtitle" data-i18n="app_subtitle"></p>
+
+    </header>
+
+    <!-- ── MAIN CARD ──────────────────────────────────────────── -->
+    <main class="card" id="main-card">
+
+      <!-- ── INPUT SECTION ───────────────────────────────────── -->
+      <section class="input-section" aria-label="Input data">
+
+        <!-- Unit system toggle (Metric / Imperial) -->
+        <div class="toggle-row">
+          <span class="toggle-label" data-i18n="toggle_unit"></span>
+          <div class="seg-control" role="group" aria-label="Unit system selector">
+            <button
+              class="seg-btn active"
+              id="btn-metric"
+              onclick="setUnit('metric')"
+              aria-pressed="true"
+              data-i18n="unit_metric"
+            ></button>
+            <button
+              class="seg-btn"
+              id="btn-imperial"
+              onclick="setUnit('imperial')"
+              aria-pressed="false"
+              data-i18n="unit_imperial"
+            ></button>
+          </div>
+        </div>
+
+        <!-- ── METRIC FIELDS (cm / kg) ── -->
+        <div class="fields-grid" id="metric-fields">
+
+          <div class="field-group">
+            <label class="field-label" for="m-h" data-i18n="label_height"></label>
+            <div class="field-row">
+              <input
+                type="number"
+                id="m-h"
+                placeholder="175"
+                min="50" max="250"
+                inputmode="decimal"
+                oninput="calc()"
+                aria-label="Height in centimetres"
+              />
+              <span class="field-unit" data-i18n="unit_cm"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="m-w" data-i18n="label_weight"></label>
+            <div class="field-row">
+              <input
+                type="number"
+                id="m-w"
+                placeholder="70"
+                min="10" max="300"
+                inputmode="decimal"
+                oninput="calc()"
+                aria-label="Weight in kilograms"
+              />
+              <span class="field-unit" data-i18n="unit_kg"></span>
+            </div>
+          </div>
+
+        </div><!-- /metric-fields -->
+
+        <!-- ── IMPERIAL FIELDS (ft + in / lbs) ── -->
+        <div class="fields-grid" id="imperial-fields" style="display:none">
+
+          <div class="field-group">
+            <label class="field-label" data-i18n="label_height"></label>
+            <div class="field-row">
+              <input
+                type="number"
+                id="i-ft"
+                placeholder="5"
+                min="1" max="8"
+                inputmode="numeric"
+                oninput="calc()"
+                aria-label="Height feet"
+                style="width:60px"
+              />
+              <span class="field-unit" data-i18n="unit_ft"></span>
+              <input
+                type="number"
+                id="i-in"
+                placeholder="9"
+                min="0" max="11"
+                inputmode="numeric"
+                oninput="calc()"
+                aria-label="Height inches"
+                style="width:60px"
+              />
+              <span class="field-unit" data-i18n="unit_in"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="i-lbs" data-i18n="label_weight"></label>
+            <div class="field-row">
+              <input
+                type="number"
+                id="i-lbs"
+                placeholder="154"
+                min="20" max="660"
+                inputmode="decimal"
+                oninput="calc()"
+                aria-label="Weight in pounds"
+              />
+              <span class="field-unit" data-i18n="unit_lbs"></span>
+            </div>
+          </div>
+
+        </div><!-- /imperial-fields -->
+
+        <!-- ── OPTIONAL FIELDS (age / biological sex) ── -->
+        <div class="fields-grid fields-grid--optional">
+
+          <div class="field-group">
+            <label class="field-label" for="age">
+              <span data-i18n="label_age"></span>
+              <span class="optional-tag" data-i18n="label_optional"></span>
+            </label>
+            <div class="field-row">
+              <input
+                type="number"
+                id="age"
+                placeholder="30"
+                min="2" max="120"
+                inputmode="numeric"
+                oninput="calc()"
+                aria-label="Age in years"
+              />
+              <span class="field-unit" data-i18n="unit_years"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sex">
+              <span data-i18n="label_sex"></span>
+              <span class="optional-tag" data-i18n="label_optional"></span>
+            </label>
+            <select id="sex" onchange="calc()" aria-label="Biological sex">
+              <option value=""    data-i18n="sex_unspecified"></option>
+              <option value="f"   data-i18n="sex_female"></option>
+              <option value="m"   data-i18n="sex_male"></option>
+            </select>
+          </div>
+
+        </div><!-- /optional-fields -->
+
+      </section><!-- /input-section -->
+
+      <hr class="divider" />
+
+      <!-- ── RESULT SECTION ───────────────────────────────────── -->
+      <!--
+        This section is populated entirely by JavaScript.
+        Before any input: shows a placeholder message.
+        After valid input: injects hero BMI, stat cards, visual scale,
+        contextual notices, risk grid, tip box and reset button.
+      -->
+      <section
+        class="result-section"
+        id="result-area"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-label="BMI results"
+      >
+        <div class="placeholder" id="placeholder">
+          <i class="ti ti-arrow-up" aria-hidden="true"></i>
+          <span data-i18n="placeholder"></span>
+        </div>
+      </section><!-- /result-section -->
+
+    </main><!-- /card -->
+
+    <!-- ── FOOTER ─────────────────────────────────────────────── -->
+    <footer class="app-footer">
+      <p data-i18n="footer_disclaimer"></p>
+    </footer>
+
+  </div><!-- /page-wrapper -->
+
+  <!-- i18n module loaded first so translations are available at runtime -->
+  <script src="js/i18n.js"></script>
+  <!-- Main app logic -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>

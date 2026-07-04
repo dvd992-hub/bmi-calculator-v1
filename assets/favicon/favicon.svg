@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Background circle -->
+  <circle cx="16" cy="16" r="15" fill="#3B6D11"/>
+  <!-- Stylised person silhouette: head + body -->
+  <!-- Head -->
+  <circle cx="16" cy="9" r="3.5" fill="#ffffff"/>
+  <!-- Body / torso (rounded rectangle) -->
+  <rect x="10.5" y="13.5" width="11" height="7" rx="2" fill="#ffffff"/>
+  <!-- Legs -->
+  <rect x="11.5" y="20" width="3.5" height="5.5" rx="1.5" fill="#ffffff"/>
+  <rect x="17" y="20" width="3.5" height="5.5" rx="1.5" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,735 @@
+/* ================================================================
+   BMI Calculator — style.css
+   Table of contents:
+   1.  Reset & CSS variables
+   2.  Page layout
+   3.  App header & footer
+   4.  Main card
+   5.  Input section
+       5a. Unit toggle (Metric / Imperial)
+       5b. Field grid, labels, inputs
+       5c. Language toggle
+   6.  Result section
+       6a. Placeholder
+       6b. BMI hero
+       6c. Stat cards
+       6d. Visual scale
+       6e. Contextual notices (age, sex)
+       6f. Risk grid
+       6g. Tip box
+       6h. Reset button
+   7.  Responsive — mobile (< 480 px)
+   8.  Accessibility (focus ring, reduced motion, sr-only)
+================================================================ */
+
+
+/* ================================================================
+   1. RESET & CSS VARIABLES
+================================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Light-mode tokens */
+:root {
+  /* Backgrounds */
+  --bg-page:          #f5f4f1;
+  --bg-card:          #ffffff;
+  --bg-surface:       #f1efe8;  /* inner cards, stat cards */
+  --bg-surface-hover: #e8e6de;
+
+  /* Text */
+  --text-primary:     #1a1a18;
+  --text-secondary:   #5f5e5a;
+  --text-tertiary:    #888780;
+
+  /* Borders */
+  --border-subtle:    rgba(0, 0, 0, 0.10);
+  --border-medium:    rgba(0, 0, 0, 0.18);
+
+  /* BMI category colours (undernutrition → severe obesity) */
+  --color-severe-und: #042C53;
+  --color-moderate-und: #185FA5;
+  --color-underweight:  #378ADD;
+  --color-normal:     #3B6D11;
+  --color-mild-over:  #BA7517;
+  --color-overweight: #854F0B;
+  --color-obese-1:    #D85A30;
+  --color-obese-2:    #993C1D;
+  --color-obese-3:    #501313;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Border radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Transitions */
+  --t-fast:   0.15s ease;
+  --t-normal: 0.25s ease;
+  --t-slow:   0.35s ease;
+}
+
+/* Dark-mode overrides — activates automatically via system preference */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page:          #1a1a18;
+    --bg-card:          #242420;
+    --bg-surface:       #2c2c2a;
+    --bg-surface-hover: #363632;
+    --text-primary:     #f0ede6;
+    --text-secondary:   #a0a09a;
+    --text-tertiary:    #6a6a64;
+    --border-subtle:    rgba(255, 255, 255, 0.08);
+    --border-medium:    rgba(255, 255, 255, 0.14);
+  }
+}
+
+
+/* ================================================================
+   2. PAGE LAYOUT
+================================================================ */
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Centred single-column wrapper */
+.page-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+
+/* ================================================================
+   3. APP HEADER & FOOTER
+================================================================ */
+
+.app-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  position: relative; /* allows absolute positioning of lang toggle */
+}
+
+/* Main heading with icon */
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.app-title .ti {
+  font-size: 1.4rem;
+  color: var(--text-secondary);
+}
+
+.app-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Quiet disclaimer footer */
+.app-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}
+
+
+/* ================================================================
+   4. MAIN CARD
+================================================================ */
+
+/* White card with subtle border and functional shadow */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 0.5px solid var(--border-subtle);
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+/* Section divider between inputs and results */
+.divider {
+  border: none;
+  border-top: 0.5px solid var(--border-subtle);
+  margin: 1.25rem 0;
+}
+
+
+/* ================================================================
+   5. INPUT SECTION
+================================================================ */
+
+/* ── 5c. Language toggle ── */
+
+/*
+ * The language toggle sits in the top-right corner of the header on
+ * desktop, and collapses to a row above the title on mobile.
+ */
+.lang-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 4px;
+}
+
+.lang-btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 0.5px solid var(--border-medium);
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.lang-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-card);
+  border-color: var(--text-primary);
+}
+
+.lang-btn:hover:not(.active) {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* ── 5a. Unit system toggle (Metric / Imperial) ── */
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.toggle-label {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* Pill container for the two unit buttons */
+.seg-control {
+  display: flex;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 3px;
+}
+
+.seg-btn {
+  padding: 5px 20px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+/* Active state: white background with border to appear elevated */
+.seg-btn.active {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 0.5px solid var(--border-medium);
+}
+
+.seg-btn:hover:not(.active) {
+  background: var(--bg-surface-hover);
+}
+
+/* ── 5b. Field grid, labels, inputs ── */
+
+/* Two-column grid — collapses to one column on mobile */
+.fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+/* Optional fields (age, sex) — visually separated by a top border */
+.fields-grid--optional {
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+  border-top: 0.5px solid var(--border-subtle);
+}
+
+/* Single field group (label + input row) */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Inline "(optional)" badge next to the label text */
+.optional-tag {
+  font-size: 0.6875rem;
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+/* Row pairing an input with its unit label */
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-row input {
+  flex: 1;
+  min-width: 0; /* prevents overflow inside CSS grid columns */
+}
+
+/* Unit label (cm, kg, ft, in, lbs…) */
+.field-unit {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  min-width: 22px;
+}
+
+/* ── Shared input / select styles ── */
+
+input[type="number"],
+select {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  font-size: 0.9375rem;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 0.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  /* Remove browser-default spin buttons on number inputs */
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+input[type="number"]:hover,
+select:hover {
+  border-color: var(--border-medium);
+}
+
+/* Accessible focus ring */
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--border-medium);
+  box-shadow: 0 0 0 3px rgba(55, 138, 221, 0.18);
+}
+
+
+/* ================================================================
+   6. RESULT SECTION
+================================================================ */
+
+/* ── 6a. Placeholder ── */
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 2.5rem 0;
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.placeholder .ti {
+  font-size: 1.5rem;
+  opacity: 0.45;
+}
+
+/* ── 6b. BMI hero ── */
+
+.bmi-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 12px;
+}
+
+/* Large BMI number — colour set inline by JS based on category */
+.bmi-number {
+  font-size: 3.25rem;
+  font-weight: 600;
+  line-height: 1;
+  min-width: 96px;
+  transition: color var(--t-slow);
+}
+
+.bmi-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Category name (e.g. "Normal weight") */
+.bmi-category {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  margin-bottom: 3px;
+  transition: color var(--t-slow);
+}
+
+/* One-line description below the category */
+.bmi-description {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ── 6c. Stat cards ── */
+
+/* Responsive auto-fit grid — minimum column width 110 px */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.stat-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.9rem;
+}
+
+.stat-card__label {
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-card__value {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+/* ── 6d. Visual scale ── */
+
+.scale-wrap {
+  margin-bottom: 1.25rem;
+}
+
+/* Bar composed of coloured flex segments */
+.scale-segments {
+  display: flex;
+  height: 8px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+/* Individual coloured segment — width controlled via inline flex property */
+.scale-segment {
+  height: 100%;
+}
+
+/* Row that positions the sliding indicator dot */
+.scale-dot-row {
+  position: relative;
+  height: 14px;
+  margin-bottom: 4px;
+}
+
+/* Sliding dot — position and border-colour set inline by JS */
+.scale-dot {
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border-width: 2px;
+  border-style: solid;
+  transform: translateX(-50%);
+  transition: left var(--t-slow);
+}
+
+/* Text labels below the scale */
+.scale-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: var(--text-tertiary);
+}
+
+/* ── 6e. Contextual notices ── */
+
+/* Base notice box */
+.notice-box {
+  border: 0.5px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.notice-box .ti {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Warning variant (amber) — used for minors */
+.notice-box--warning {
+  border-color: #EF9F27;
+  background: rgba(239, 159, 39, 0.06);
+}
+
+.notice-box--warning .ti {
+  color: #BA7517;
+}
+
+/* Info variant (blue) — used for older adults */
+.notice-box--info {
+  border-color: #85B7EB;
+  background: rgba(55, 138, 221, 0.06);
+}
+
+.notice-box--info .ti {
+  color: #185FA5;
+}
+
+/* ── 6f. Risk grid ── */
+
+.risk-section-title {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* 2 × 2 grid for the four risk indicators */
+.risk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.risk-item {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Coloured indicator dot — background set inline by JS */
+.risk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.risk-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 1px;
+}
+
+.risk-value {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ── 6g. Tip box ── */
+
+.tip-box {
+  border: 0.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.tip-box .ti {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+  /* Colour set inline by JS to match the active BMI category */
+}
+
+/* ── 6h. Reset button ── */
+
+.reset-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0.5px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.reset-btn:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.reset-btn:active {
+  transform: scale(0.98);
+}
+
+.reset-btn .ti {
+  font-size: 0.9375rem;
+}
+
+
+/* ================================================================
+   7. RESPONSIVE — MOBILE (< 480 px)
+================================================================ */
+
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 1.25rem 0.75rem 2rem;
+  }
+
+  .card {
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-lg);
+  }
+
+  /* Collapse to a single column for field grids and risk grid */
+  .fields-grid,
+  .risk-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stack the BMI hero vertically */
+  .bmi-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .bmi-number {
+    font-size: 2.5rem;
+    min-width: auto;
+  }
+
+  /* Stack unit toggle label and control */
+  .toggle-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .seg-control {
+    width: 100%;
+  }
+
+  .seg-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Move language toggle above the title on narrow screens */
+  .lang-toggle {
+    position: static;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+}
+
+
+/* ================================================================
+   8. ACCESSIBILITY
+================================================================ */
+
+/* Visually hidden helper — readable by screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Remove all transitions for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration:  0.01ms !important;
+  }
+}
